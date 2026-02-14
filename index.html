@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bilal Valentine</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: #ff8ad6;
+  font-family: "Courier New", monospace;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hidden { display: none; }
+
+#loading {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-size: 22px;
+}
+
+.pixel-box {
+  border: 3px solid #ff4fc3;
+  padding: 20px;
+  margin: 20px auto;
+  width: 85%;
+  transition: box-shadow 0.3s ease;
+}
+
+button {
+  background: #ff4fc3;
+  border: none;
+  padding: 12px 25px;
+  margin: 15px;
+  font-size: 16px;
+  cursor: pointer;
+  color: white;
+}
+
+.heart {
+  position: fixed;
+  color: pink;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh); opacity:1; }
+  to { transform: translateY(-10vh); opacity:0; }
+}
+
+.pet {
+  margin: 10px;
+  font-size: 55px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.pet-name {
+  font-size: 14px;
+  margin-top: -5px;
+}
+
+#hugButton {
+  background: #ff4fc3;
+  padding: 15px;
+  display: inline-block;
+  margin-top: 20px;
+  user-select: none;
+}
+
+.hugGlow {
+  box-shadow: 0 0 30px #ff4fc3;
+}
+
+.screenHug {
+  animation: hugWrap 1s ease forwards;
+}
+
+@keyframes hugWrap {
+  0% { background: black; }
+  50% { background: #2b001f; }
+  100% { background: black; }
+}
+
+.wag {
+  animation: wag 0.4s infinite alternate;
+}
+
+@keyframes wag {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(10deg); }
+}
+
+.purr {
+  animation: purr 0.5s infinite alternate;
+}
+
+@keyframes purr {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+  <p>Loading Puppy Eyes for Bilal...</p>
+</div>
+
+<div id="game" class="hidden">
+
+  <h1>BILAL: LONG DISTANCE MODE</h1>
+
+  <div class="pixel-box" id="content">
+    <button onclick="nextStage()">Start</button>
+  </div>
+
+  <div>
+    <div class="pet" id="lucy">🐱</div>
+    <div class="pet-name">Lucy</div>
+
+    <div class="pet" id="cloo">🐶</div>
+    <div class="pet-name">Cloo</div>
+  </div>
+
+</div>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3d8d7b1e45.mp3?filename=romantic-ambient-11009.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+let stage = 0;
+let lucyClicks = 0;
+let hugTimer;
+
+setTimeout(() => {
+  document.getElementById("loading").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+}, 2000);
+
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.innerHTML = "💖";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 900);
+
+function nextStage() {
+  stage++;
+  const content = document.getElementById("content");
+
+  if(stage === 1){
+    content.innerHTML = `
+    <p>you’re so far but always on my mind</p>
+    <button onclick="nextStage()">Next</button>
+    `;
+  }
+
+  else if(stage === 2){
+    content.innerHTML = `
+    <p>congrats you’re the dumbest but I love you the mostest</p>
+    <button onclick="nextStage()">Next</button>
+    `;
+  }
+
+  else if(stage === 3){
+    content.innerHTML = `
+    <p>oop, where’s your waist????</p>
+    <button onclick="nextStage()">Next</button>
+    `;
+  }
+
+  else if(stage === 4){
+    content.innerHTML = `
+    <h2>Happy Valentine’s habibi</h2>
+    <div id="hugButton">Press & Hold for Hug</div>
+    `;
+
+    const hugButton = document.getElementById("hugButton");
+    hugButton.addEventListener("mousedown", startHug);
+    hugButton.addEventListener("touchstart", startHug);
+    hugButton.addEventListener("mouseup", endHug);
+    hugButton.addEventListener("mouseleave", endHug);
+    hugButton.addEventListener("touchend", endHug);
+  }
+}
+
+function startHug(){
+  document.getElementById("content").classList.add("hugGlow");
+  document.body.classList.add("screenHug");
+  document.getElementById("cloo").classList.add("wag");
+
+  if (navigator.vibrate) {
+    navigator.vibrate([200,100,200]);
+  }
+
+  hugTimer = setTimeout(() => {
+    document.getElementById("content").innerHTML = `
+    <h2>💖💖💖</h2>
+    <p>you’re so far but always on my mind</p>
+    `;
+  }, 1500);
+}
+
+function endHug(){
+  clearTimeout(hugTimer);
+  document.getElementById("content").classList.remove("hugGlow");
+  document.body.classList.remove("screenHug");
+  document.getElementById("cloo").classList.remove("wag");
+}
+
+document.getElementById("lucy").addEventListener("click", () => {
+  lucyClicks++;
+  document.getElementById("lucy").classList.add("purr");
+  setTimeout(()=> {
+    document.getElementById("lucy").classList.remove("purr");
+  },500);
+
+  if(lucyClicks >= 5){
+    document.getElementById("content").innerHTML = `
+    <p>congrats you’re the dumbest but I love you the mostest</p>
+    `;
+  }
+});
+
+</script>
+
+</body>
+</html>
